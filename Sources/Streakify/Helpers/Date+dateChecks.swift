@@ -1,5 +1,5 @@
 //
-//  Date+IsInPastDay.swift
+//  Date+dateChecks.swift
 //  Streakify
 //
 //  Created by Sean on 26/11/24.
@@ -9,11 +9,19 @@ import Foundation
 
 extension Date {
     func isToday() -> Bool {
-        return Calendar.current.isDateInToday(self)
+        isToday(now: .now, calendar: .current)
     }
-    
+
+    func isToday(now: Date, calendar: Calendar) -> Bool {
+        calendar.isDate(self, inSameDayAs: now)
+    }
+
     func isInYesterday() -> Bool {
-        // check if date is in the day before (86400 seconds before)
-        return Calendar.current.isDate(self, inSameDayAs: .now.addingTimeInterval(-86400))
+        isInYesterday(now: .now, calendar: .current)
+    }
+
+    func isInYesterday(now: Date, calendar: Calendar) -> Bool {
+        guard let yesterday = calendar.date(byAdding: .day, value: -1, to: now) else { return false }
+        return calendar.isDate(self, inSameDayAs: yesterday)
     }
 }
