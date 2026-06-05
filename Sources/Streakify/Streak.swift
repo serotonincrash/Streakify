@@ -12,6 +12,8 @@ public class Streak: Codable {
     internal typealias Now = () -> Date
     internal typealias ArchiveURLForKey = (String) -> URL
 
+    /// The streak value.
+    /// This is automatically updated on access if the streak mode is `daily`, or on calls of `incrementStreak()` if the streak mode is `manual` or `dailyTracked`
     var streakValue: Int = 0
     var lastUpdated: Date = .distantPast
     var key: String
@@ -105,6 +107,7 @@ public class Streak: Codable {
     }
 
     /// Breaks the streak in a manual streak mode.
+    /// If `incrementStreak()` is called and `shouldStreak()` is false, this resets the streak value to 1.
     public func breakStreak() throws {
         guard (self.streakMode == .manual || self.streakMode == .dailyTracked) else {
             throw StreakError.unsupportedMode
